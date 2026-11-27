@@ -13,8 +13,8 @@ BLUE=$(tput setaf 4 2>/dev/null || printf '\033[34m')
 CYAN=$(tput setaf 6 2>/dev/null || printf '\033[36m')
 RESET=$(tput sgr0 2>/dev/null || printf '\033[0m')
 
-# 设置 PATH
-export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# 设置 PATH（保留调用方已有的 PATH，避免覆盖用户自己的路径）
+export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin${PATH:+:$PATH}"
 
 # 辅助函数：字节数（kB）转可读单位
 human_size() {
